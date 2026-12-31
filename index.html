@@ -2,87 +2,179 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sabbi AI Model Hub</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 25px;
-      font-family: Arial, sans-serif;
-      background: #0b1020;
-      color: white;
-    }
-    main {
-      max-width: 700px;
-      margin: 40px auto;
-      background: #151e32;
-      padding: 25px;
-      border-radius: 18px;
-    }
-    h1 { color: #65a5ff; }
-    select, textarea, button {
-      width: 100%;
-      padding: 14px;
-      margin: 10px 0;
-      border-radius: 9px;
-      border: 1px solid #35435d;
-      font-size: 16px;
-    }
-    select, textarea {
-      background: #0b1020;
-      color: white;
-    }
-    textarea { min-height: 120px; }
-    button {
-      background: #3979ed;
-      color: white;
-      font-weight: bold;
-      border: none;
-    }
-    .note { color: #aab7ce; font-size: 13px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sabbi AI Model Hub</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d19;color:#f5f7ff;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:20px;background:#111b30;
+ border-bottom:1px solid #273650;
+}
+.brand{font-size:25px;font-weight:bold;color:#69a5ff}
+.sub{color:#aab7ce;font-size:13px;margin-top:8px}
+main{max-width:850px;margin:auto;padding:20px}
+.card{
+ background:#121d32;border:1px solid #283a57;
+ border-radius:16px;padding:18px;margin-bottom:18px;
+}
+h2{font-size:19px}
+.muted{color:#aab7ce;font-size:13px}
+select,textarea,input{
+ width:100%;padding:14px;border-radius:10px;
+ background:#091224;color:white;border:1px solid #34445f;
+ font-size:15px;margin-top:10px;
+}
+textarea{min-height:110px;resize:vertical}
+button{
+ background:#397cf0;color:white;border:0;
+ border-radius:10px;padding:14px;
+ font-size:15px;font-weight:bold;cursor:pointer;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+.full{width:100%;margin-top:12px}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+}
+.model{
+ background:#0c172a;border:1px solid #34445f;
+ border-radius:12px;padding:13px;
+}
+.model strong{display:block;margin-bottom:7px}
+.status{color:#ffcf70;font-size:12px}
+.response{
+ background:#0a1427;border-radius:10px;
+ padding:15px;margin-top:15px;min-height:55px;
+ overflow-wrap:anywhere;
+}
+footer{text-align:center;color:#8291aa;padding:25px;font-size:12px}
+@media(max-width:450px){
+ main{padding:13px}
+ .grid{grid-template-columns:1fr 1fr}
+}
+</style>
 </head>
 <body>
-  <main>
-    <h1>⚡ Sabbi AI Model Hub</h1>
-    <p>One platform. Multiple AI models. Infinite possibilities.</p>
 
-    <h3>Select an AI model</h3>
-    <select id="model">
-      <option>DeepSeek</option>
-      <option>Qwen</option>
-      <option>Llama</option>
-      <option>Gemini</option>
-      <option>Other models</option>
-    </select>
+<header>
+ <div class="brand">⚡ SABBI AI MODEL HUB</div>
+ <div class="sub">One platform. Multiple AI models. Infinite possibilities.</div>
+</header>
 
-    <h3>Your message</h3>
-    <textarea id="message"
-      placeholder="Ask your AI assistant anything..."></textarea>
+<main>
 
-    <button onclick="sendMessage()">Send Message</button>
+ <section class="card">
+  <h2>Welcome to your AI workspace</h2>
+  <p class="muted">
+   Explore different AI model families from one organised dashboard.
+  </p>
+  <div class="grid">
+   <div class="model">
+    <strong>🤖 Multiple models</strong>
+    <span class="muted">One interface</span>
+   </div>
+   <div class="model">
+    <strong>🔐 Secure design</strong>
+    <span class="muted">Backend-ready</span>
+   </div>
+   <div class="model">
+    <strong>💬 AI workspace</strong>
+    <span class="muted">Chat interface</span>
+   </div>
+   <div class="model">
+    <strong>📱 Mobile ready</strong>
+    <span class="muted">Phone friendly</span>
+   </div>
+  </div>
+ </section>
 
-    <div id="response">
-      <p class="note">Your AI response will appear here after API integration.</p>
-    </div>
-  </main>
+ <section class="card">
+  <h2>Available model families</h2>
+  <div class="grid">
+   <div class="model">
+    <strong>DeepSeek</strong>
+    <span class="status">Not connected</span>
+   </div>
+   <div class="model">
+    <strong>Google Gemini</strong>
+    <span class="status">Not connected</span>
+   </div>
+   <div class="model">
+    <strong>Meta Llama</strong>
+    <span class="status">Not connected</span>
+   </div>
+   <div class="model">
+    <strong>Qwen</strong>
+    <span class="status">Not connected</span>
+   </div>
+  </div>
+ </section>
 
-  <script>
-    function sendMessage() {
-      const message = document.getElementById("message").value;
-      const model = document.getElementById("model").value;
+ <section class="card">
+  <h2>AI Chat Workspace</h2>
 
-      if (!message.trim()) {
-        alert("Please enter a message.");
-        return;
-      }
+  <label for="model">Choose model family</label>
+  <select id="model">
+   <option value="deepseek">DeepSeek</option>
+   <option value="gemini">Google Gemini</option>
+   <option value="llama">Meta Llama</option>
+   <option value="qwen">Qwen</option>
+  </select>
 
-      document.getElementById("response").innerHTML =
-        "<p>Selected model: " + model +
-        "</p><p>API connection is not configured yet.</p>";
-    }
-  </script>
+  <label for="message">Your message</label>
+  <textarea id="message"
+   placeholder="Write your question here..."></textarea>
+
+  <button class="full" id="send" onclick="sendMessage()">
+   Send Message
+  </button>
+
+  <div class="response" id="response">
+   <span class="muted">
+    Your AI conversation will appear here when a secure model connection is configured.
+   </span>
+  </div>
+ </section>
+
+ <section class="card">
+  <h2>Connection centre</h2>
+  <p class="muted">
+   The website interface is ready. A secure backend and authorised
+   provider connection are still required for live AI responses.
+  </p>
+  <div class="model">
+   <strong>Backend status</strong>
+   <span class="status">Not configured</span>
+  </div>
+ </section>
+
+</main>
+
+<footer>
+ SABBI AI MODEL HUB · Created by Yusuf Muazu
+</footer>
+
+<script>
+function sendMessage(){
+ const message=document.getElementById("message").value.trim();
+ const model=document.getElementById("model").value;
+ const response=document.getElementById("response");
+
+ if(!message){
+  response.textContent="Please enter a message first.";
+  return;
+ }
+
+ response.textContent=
+ "Your message is ready for "+model+
+ ". Live AI connection is not configured yet. "+
+ "A secure backend is required before sending it to a real model.";
+}
+</script>
+
 </body>
 </html>
