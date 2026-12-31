@@ -1,0 +1,40 @@
+
+{
+  "application": "Sabbi AI Model Hub",
+  "version": "1.0",
+  "creator": "Yusuf Muazu",
+  "providers": [
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "models": [],
+      "connection": "not_configured",
+      "requires_backend": true
+    },
+    {
+      "id": "google",
+      "name": "Google Gemini",
+      "models": [],
+      "connection": "not_configured",
+      "requires_backend": true
+    },
+    {
+      "id": "meta",
+      "name": "Meta Llama",
+      "models": [],
+      "connection": "not_configured",
+      "requires_backend": true
+    },
+    {
+      "id": "qwen",
+      "name": "Qwen",
+      "models": [],
+      "connection": "not_configured",
+      "requires_backend": true
+    }
+  ],
+  "security": {
+    "store_api_keys_in_frontend": false,
+    "use_secure_backend": true
+  }
+}
