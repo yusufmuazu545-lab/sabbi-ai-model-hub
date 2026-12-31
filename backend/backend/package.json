@@ -1,0 +1,13 @@
+
+{
+  "name": "sabbi-ai-model-hub-backend",
+  "version": "1.0.0",
+  "description": "Secure backend for Sabbi AI Model Hub",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
