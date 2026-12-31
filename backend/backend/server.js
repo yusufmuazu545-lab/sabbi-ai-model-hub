@@ -19,7 +19,7 @@ const server = http.createServer(async (req, res) => {
     return res.end();
   }
 
-  if (req.method === "GET" && req.url === "/health") {
+ if (req.method === "GET" && req.url.split("?")[0].replace(/\/$/, "") === "/health") {
     res.writeHead(200);
     return res.end(JSON.stringify({
       status: "online",
