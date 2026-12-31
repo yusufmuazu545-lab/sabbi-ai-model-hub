@@ -20,6 +20,16 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(204);
     return res.end();
   }
+  if (req.method === "GET" && req.url === "/health") {
+  res.writeHead(200);
+  return res.end(JSON.stringify({
+    status: "online",
+    application: "Sabbi AI Model Hub",
+    version: "1.0"
+  }));
+}
+
+if (req.method !== "POST" || req.url !== "/api/chat") {
 
   if (req.method !== "POST" || req.url !== "/api/chat") {
     res.writeHead(404);
