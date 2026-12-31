@@ -1,69 +1,61 @@
-
 const http = require("node:http");
 
 const PORT = process.env.PORT || 3000;
 const API_URL = process.env.AI_API_URL;
 const API_KEY = process.env.AI_API_KEY;
-
-const allowedModels = (
-  process.env.ALLOWED_MODELS || ""
-).split(",").map(x => x.trim()).filter(Boolean);
+const MODEL = process.env.AI_MODEL;
 
 const server = http.createServer(async (req, res) => {
   res.setHeader("Content-Type", "application/json");
-  res.setHeader("Access-Control-Allow-Origin",
-    process.env.ALLOWED_ORIGIN || "null");
-  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+  res.setHeader(
+    "Access-Control-Allow-Origin",
+    process.env.ALLOWED_ORIGIN || "*"
+  );
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
 
   if (req.method === "OPTIONS") {
     res.writeHead(204);
     return res.end();
   }
+
   if (req.method === "GET" && req.url === "/health") {
-  res.writeHead(200);
-  return res.end(JSON.stringify({
-    status: "online",
-    application: "Sabbi AI Model Hub",
-    version: "1.0"
-  }));
-}
-
-if (req.method !== "POST" || req.url !== "/api/chat") {
-
-    res.writeHead(404);
-    return res.end(JSON.stringify({ error: "Not found" }));
+    res.writeHead(200);
+    return res.end(JSON.stringify({
+      status: "online",
+      application: "Sabbi AI Model Hub"
+    }));
   }
 
-  if (!API_URL || !API_KEY) {
+  if (req.method !== "POST" || req.url !== "/api/chat") {
+    res.writeHead(404);
+    return res.end(JSON.stringify({ error: "Route not found" }));
+  }
+
+  if (!API_URL || !API_KEY || !MODEL) {
     res.writeHead(503);
     return res.end(JSON.stringify({
-      error: "AI provider is not configured."
+      error: "AI provider is not configured yet."
     }));
   }
 
   try {
     let raw = "";
+
     for await (const chunk of req) {
       raw += chunk;
-      if (raw.length > 20000) throw new Error("Request too large");
+      if (raw.length > 20000) {
+        throw new Error("Request too large");
+      }
     }
 
     const data = JSON.parse(raw);
+    const message = String(data.message || "").trim();
 
-    if (!allowedModels.includes(data.model)) {
+    if (!message) {
       res.writeHead(400);
       return res.end(JSON.stringify({
-        error: "Model is not allowed."
-      }));
-    }
-
-    if (!Array.isArray(data.messages) ||
-        data.messages.length === 0 ||
-        data.messages.length > 20) {
-      res.writeHead(400);
-      return res.end(JSON.stringify({
-        error: "Invalid messages."
+        error: "Please enter a message."
       }));
     }
 
@@ -74,20 +66,33 @@ if (req.method !== "POST" || req.url !== "/api/chat") {
         "Authorization": `Bearer ${API_KEY}`
       },
       body: JSON.stringify({
-        model: data.model,
-        messages: data.messages
+        model: MODEL,
+        messages: [{ role: "user", content: message }]
       })
     });
 
     const result = await upstream.json();
 
-    res.writeHead(upstream.status);
-    res.end(JSON.stringify(result));
+    if (!upstream.ok) {
+      res.writeHead(upstream.status);
+      return res.end(JSON.stringify({
+        error: result.error?.message || "AI provider request failed."
+      }));
+    }
+
+    const reply =
+      result.choices?.[0]?.message?.content ||
+      result.reply ||
+      result.message ||
+      "The AI provider returned no response.";
+
+    res.writeHead(200);
+    res.end(JSON.stringify({ reply }));
 
   } catch (error) {
     res.writeHead(400);
     res.end(JSON.stringify({
-      error: "Request could not be processed."
+      error: "The request could not be processed."
     }));
   }
 });
