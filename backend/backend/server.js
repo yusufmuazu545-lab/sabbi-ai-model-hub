@@ -31,7 +31,6 @@ const server = http.createServer(async (req, res) => {
 
 if (req.method !== "POST" || req.url !== "/api/chat") {
 
-  if (req.method !== "POST" || req.url !== "/api/chat") {
     res.writeHead(404);
     return res.end(JSON.stringify({ error: "Not found" }));
   }
