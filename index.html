@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sabbi AI Model Hub</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 25px;
+      font-family: Arial, sans-serif;
+      background: #0b1020;
+      color: white;
+    }
+    main {
+      max-width: 700px;
+      margin: 40px auto;
+      background: #151e32;
+      padding: 25px;
+      border-radius: 18px;
+    }
+    h1 { color: #65a5ff; }
+    select, textarea, button {
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0;
+      border-radius: 9px;
+      border: 1px solid #35435d;
+      font-size: 16px;
+    }
+    select, textarea {
+      background: #0b1020;
+      color: white;
+    }
+    textarea { min-height: 120px; }
+    button {
+      background: #3979ed;
+      color: white;
+      font-weight: bold;
+      border: none;
+    }
+    .note { color: #aab7ce; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>⚡ Sabbi AI Model Hub</h1>
+    <p>One platform. Multiple AI models. Infinite possibilities.</p>
+
+    <h3>Select an AI model</h3>
+    <select id="model">
+      <option>DeepSeek</option>
+      <option>Qwen</option>
+      <option>Llama</option>
+      <option>Gemini</option>
+      <option>Other models</option>
+    </select>
+
+    <h3>Your message</h3>
+    <textarea id="message"
+      placeholder="Ask your AI assistant anything..."></textarea>
+
+    <button onclick="sendMessage()">Send Message</button>
+
+    <div id="response">
+      <p class="note">Your AI response will appear here after API integration.</p>
+    </div>
+  </main>
+
+  <script>
+    function sendMessage() {
+      const message = document.getElementById("message").value;
+      const model = document.getElementById("model").value;
+
+      if (!message.trim()) {
+        alert("Please enter a message.");
+        return;
+      }
+
+      document.getElementById("response").innerHTML =
+        "<p>Selected model: " + model +
+        "</p><p>API connection is not configured yet.</p>";
+    }
+  </script>
+</body>
+</html>
